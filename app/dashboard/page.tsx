@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import logo from "@/assets/logowithnobkg.png";
 
 type Intern = {
   firstName: string;
@@ -72,6 +74,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="p-6 min-h-screen pt-30 bg-gray-50">
+      <Image src={logo} alt="Company Logo" width={150} height={150} className="" />
       <Card className="w-full">
         <CardHeader className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <CardTitle>Intern Applications</CardTitle>

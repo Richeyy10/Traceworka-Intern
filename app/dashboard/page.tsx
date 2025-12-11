@@ -13,6 +13,7 @@ type Intern = {
   middleName?: string;
   lastName: string;
   matricNumber: string;
+  contactNumber: string;
   email: string;
   schoolName: string;
   faculty: string;
@@ -49,11 +50,12 @@ export default function AdminDashboard() {
 
   const handleExportCSV = () => {
     const csv = [
-      ["Full Name", "Matric Number", "Email", "School", "Faculty", "Department", "Interest"],
+      ["Full Name", "Matric Number", "Email", "Contact", "School", "Faculty", "Department", "Interest"],
       ...interns.map(i => [
         `${i.firstName} ${i.middleName ?? ""} ${i.lastName}`,
         i.matricNumber,
         i.email,
+        i.contactNumber,
         i.schoolName,
         i.faculty,
         i.department,
@@ -98,6 +100,7 @@ export default function AdminDashboard() {
                     <TableHead>Full Name</TableHead>
                     <TableHead>Matric Number</TableHead>
                     <TableHead>Email</TableHead>
+                    <TableHead>Contact Number</TableHead>
                     <TableHead>School</TableHead>
                     <TableHead>Faculty</TableHead>
                     <TableHead>Department</TableHead>
@@ -110,6 +113,7 @@ export default function AdminDashboard() {
                       <TableCell>{`${intern.firstName} ${intern.middleName ?? ""} ${intern.lastName}`}</TableCell>
                       <TableCell>{intern.matricNumber}</TableCell>
                       <TableCell>{intern.email}</TableCell>
+                      <TableCell>{intern.contactNumber}</TableCell>
                       <TableCell>{intern.schoolName}</TableCell>
                       <TableCell>{intern.faculty}</TableCell>
                       <TableCell>{intern.department}</TableCell>
@@ -119,7 +123,6 @@ export default function AdminDashboard() {
                 </TableBody>
               </Table>
 
-              {/* Pagination */}
               <div className="flex justify-center mt-4 gap-2">
                 <Button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</Button>
                 <span className="flex items-center">Page {page} of {totalPages}</span>

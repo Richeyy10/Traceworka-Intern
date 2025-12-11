@@ -6,6 +6,7 @@ const internSchema = z.object({
   firstName: z.string().min(2),
   middleName: z.string().optional(),
   lastName: z.string().min(2),
+  contactNumber: z.string().min(3),
   matricNumber: z.string().min(3),
   email: z.string().email(),
   schoolName: z.string().min(2),

@@ -17,6 +17,7 @@ const internSchema = z.object({
   middleName: z.string().optional(),
   lastName: z.string().min(2, "Last name is required"),
   matricNumber: z.string().min(3, "Matric number is required"),
+  contactNumber: z.string().min(3, "Contact number is required"),
   email: z.string().email("Invalid email address"),
   schoolName: z.string().min(2, "School name is required"),
   faculty: z.string().min(2, "Faculty is required"),
@@ -88,9 +89,14 @@ export default function InternApplicationForm() {
                   {errors.matricNumber && <p className="text-red-500 text-sm">{errors.matricNumber.message}</p>}
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="">
                   <Input placeholder="Email Address" {...register("email")} disabled={isSubmitting} />
                   {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
+                </div>
+
+                <div>
+                  <Input placeholder="Contact Number" {...register("contactNumber")} disabled={isSubmitting} />
+                  {errors.contactNumber && <p className="text-red-500 text-sm">{errors.contactNumber.message}</p>}
                 </div>
 
                 <div className="md:col-span-2">

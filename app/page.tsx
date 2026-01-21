@@ -135,8 +135,11 @@ export default function InternApplicationForm() {
                       <SelectItem value="Graphics Design">Graphics Design</SelectItem>
                       <SelectItem value="Frontend Development">Frontend Development</SelectItem>
                       <SelectItem value="Backend Development">Backend Development</SelectItem>
+                      <SelectItem value="Full Stack Development">Full Stack Development</SelectItem>
                       <SelectItem value="Digital Marketing">Digital Marketing</SelectItem>
                       <SelectItem value="Cyber Security">Cyber Security</SelectItem>
+                      <SelectItem value="Cloud Computing">Cloud Computing</SelectItem>
+                      <SelectItem value="Mobile App Development">Mobile App Development</SelectItem>
                       <SelectItem value="Other">Other</SelectItem>
                     </SelectContent>
                   </Select>
